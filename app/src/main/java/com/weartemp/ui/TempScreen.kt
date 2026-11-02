@@ -67,9 +67,26 @@ fun TempScreen(
     onOpenSettings: () -> Unit
 ) {
     var showDiag by remember { mutableStateOf(false) }
-    if (showDiag) {
-        DiagOverlay(diag = diag, onDismiss = { showDiag = false })
-        return
+    var showMenu by remember { mutableStateOf(false) }
+    var showGuide by remember { mutableStateOf(false) }
+
+    when {
+        showDiag -> {
+            DiagOverlay(diag = diag, onDismiss = { showDiag = false })
+            return
+        }
+        showGuide -> {
+            WatchGuideOverlay(onDismiss = { showGuide = false })
+            return
+        }
+        showMenu -> {
+            ActionMenu(
+                onGuide = { showMenu = false; showGuide = true },
+                onDiag = { showMenu = false; showDiag = true },
+                onDismiss = { showMenu = false }
+            )
+            return
+        }
     }
 
     val level = levelOf(current)
@@ -87,12 +104,12 @@ fun TempScreen(
                 .padding(horizontal = 26.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // ── 标题行（长按看诊断）──────────────────
+            // ── 标题行（长按出菜单：加到表盘 / 运行诊断）──
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .pointerInput(Unit) {
-                        detectTapGestures(onLongPress = { showDiag = true })
+                        detectTapGestures(onLongPress = { showMenu = true })
                     },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
@@ -138,6 +155,102 @@ fun TempScreen(
                     onClick = onToggle
                 )
             }
+        }
+    }
+}
+
+/** 长按标题后的两选项。放在这里是因为圆形屏上塞不下第三个按钮。 */
+@Composable
+private fun ActionMenu(onGuide: () -> Unit, onDiag: () -> Unit, onDismiss: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Palette.Bg)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            )
+            .padding(horizontal = 40.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            MenuRow("加到表盘", Palette.TextMain, onGuide)
+            MenuRow("运行诊断", Palette.TextSub, onDiag)
+        }
+    }
+}
+
+@Composable
+private fun MenuRow(text: String, color: Color, onClick: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(Palette.Card)
+            .clickable(interactionSource = source, indication = null, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        BasicText(text = text, style = Type.Button.copy(color = color))
+    }
+}
+
+/**
+ * 「怎么把皮温放到表盘上」。
+ *
+ * Wear OS 没有能直接跳到「选择复杂功能」的公开 Intent（那是长按表盘的
+ * 系统手势，第三方无法唤起），所以只能把步骤写清楚。列表里显示的名字
+ * 来自 manifest 里 com.weartemp.complication.TempComplicationService 的 label。
+ */
+@Composable
+private fun WatchGuideOverlay(onDismiss: () -> Unit) {
+    val steps = listOf(
+        "1  长按表盘，点「编辑」",
+        "2  点一个空位，选「复杂功能」",
+        "3  在列表里找「皮温」"
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Palette.Bg)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            )
+            .padding(horizontal = 34.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.Start) {
+            BasicText(
+                text = "加到表盘",
+                style = Type.Caption.copy(
+                    color = Palette.TextMain,
+                    fontSize = 15.sp,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
+                )
+            )
+            Spacer(Modifier.height(8.dp))
+            steps.forEach { s ->
+                BasicText(
+                    text = s,
+                    style = Type.Caption.copy(fontSize = 10.sp, lineHeight = 13.sp, color = Palette.TextMain),
+                    modifier = Modifier.padding(vertical = 1.dp)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            BasicText(
+                text = "数字来自最近一次测量，超过 30 分钟未更新会显示 --°，点表盘可重测。",
+                style = Type.Caption.copy(fontSize = 9.sp, lineHeight = 12.sp, color = Palette.TextSub),
+                maxLines = 4
+            )
+            Spacer(Modifier.height(10.dp))
+            PillButton(text = "知道了", accent = Palette.Cold, enabled = true, width = 96.dp, onClick = onDismiss)
         }
     }
 }

@@ -11,8 +11,8 @@ android {
         applicationId = "com.weartemp"
         minSdk = 30          // Samsung Health Sensor SDK 要求 Wear OS 3（Galaxy Watch4）起
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.1.0"
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -82,6 +82,15 @@ dependencies {
     implementation("androidx.wear.compose:compose-material:1.4.0")
     implementation("androidx.wear.compose:compose-foundation:1.4.0")
     implementation("androidx.wear:wear:1.3.0")
+
+    // 表盘 complication 数据源 + 主动请求更新
+    //
+    // 它 POM 里声明了 androidx.preference，但 aar 的 17 个类里一处都没用到
+    // （AndroidX 历史遗留）。不排除的话会把 appcompat + fragment + recyclerview
+    // 整套拖进来：APK 从 1.4 MB 涨到 2.3 MB，其中 200 KB 是纯资源表。
+    implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1") {
+        exclude(group = "androidx.preference")
+    }
 
     // 显式压到 1.8.1：Compose 1.7 默认拉 1.7.3，本地缓存里没有
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")

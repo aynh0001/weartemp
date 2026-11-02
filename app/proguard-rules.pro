@@ -26,3 +26,7 @@
 -keep class * implements android.os.Parcelable {
    public static final android.os.Parcelable$Creator *;
 }
+# 表盘 complication 数据源
+# 系统按 manifest 里的类名反射实例化，R8 改名或内联后表盘会提示「数据不可用」
+-keep class * extends androidx.wear.watchface.complications.datasource.ComplicationDataSourceService { *; }
+-keep class com.weartemp.complication.** { *; }

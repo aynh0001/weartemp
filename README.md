@@ -26,12 +26,12 @@
 ## 安装
 
 ```bash
-adb install -r WearTemp-1.0.2.apk
+adb install -r WearTemp-1.1.0.apk
 ```
 
 或用任何能装 APK 的方式侧载。签名与 BusWatch 相同（debug 证书），不影响另一个 App。
 
-规格：`com.weartemp` 1.0.2（versionCode 3），minSdk 30 / targetSdk 34，release 包 1.4 MB。
+规格：`com.weartemp` 1.1.0（versionCode 4），minSdk 30 / targetSdk 34，release 包 1.75 MB。
 
 ---
 
@@ -92,7 +92,47 @@ adb shell am start -a com.samsung.android.service.health.intent.action.START_SET
 
 错误页给的是**下一步该点哪里**，不是转圈等待。
 
-**长按「皮肤温度」标题**打开诊断页：tracker 类型、已测轮数、成功数、连败次数、最近一帧的 `STATUS` 与原始温度、capability 支持的完整类型列表。排查「一直不出数」时先看这一页。
+**长按「皮肤温度」标题**会弹出一个两项菜单：
+
+- **加到表盘** —— 三步引导，说明怎么把皮温挂到表盘上
+- **运行诊断** —— tracker 类型、已测轮数、成功数、连败次数、最近一帧的 `STATUS` 与原始温度、capability 支持的完整类型列表。排查「一直不出数」时先看这一页
+
+
+---
+
+## 表盘组件
+
+长按标题 → **加到表盘**，按引导操作：
+
+1. 长按表盘，点「编辑」
+2. 点一个空位，选「复杂功能」
+3. 在列表里找「**皮温**」（图标是一支温度计）
+
+支持 `SHORT_TEXT`、`LONG_TEXT`、`RANGED_VALUE` 三种类型，选哪个位置都能显示。
+
+### 表盘上显示什么
+
+| 状态 | 上面一行 | 数值 |
+|---|---|---|
+| 2 分钟内测过 | 皮温 | `33.4°` |
+| 2–30 分钟前 | `12 分钟前` | `33.4°` |
+| 超过 30 分钟 | 打开 App | `--°` |
+
+点一下组件打开 App，App 一启动就自动发起一轮测量，测到后表盘跟着更新。
+
+### 为什么表盘不自己测
+
+皮温必须连三星健康服务、按需测一轮，一轮 20–40 秒。而 `onComplicationRequest` 是表盘进程发来的 binder 调用，几秒内不回就会超时——在回调里现测，表盘只会显示成坏掉的占位。
+
+所以表盘读的是 App 写下的**快照**（`SharedPreferences`），毫秒级返回。代价是数字一定落后于真实值，因此 30 分钟后强制显示 `--°`：两小时前的读数拿来当现在用，比留白更容易误判。
+
+### 为什么返回 timeline 而不是单条
+
+系统对 complication 的定时刷新下限是 **5 分钟**（`UPDATE_PERIOD_SECONDS`），息屏下还会往后推。只返回一条数据的话，标题上的「3 分钟前」会卡整整 5 分钟不动，看着像停了。
+
+这里返回 `ComplicationDataTimeline`：把到过期为止每分钟的文案一次性交出去，表盘自己按时间切换。等于**不唤醒 App、不耗电也在走**。5 分钟后系统再来要，又续上新的半小时。
+
+App 每测到新值还会主动 `requestUpdateAll()`（自带 60 秒节流），所以刚从 App 退出来那一刻，表盘上的数字就已经是新的。
 
 ---
 
@@ -166,6 +206,7 @@ SDK 内部用 `Handler` 绑 Looper，在后台线程构造会静默拿不到回�
 - 成功一轮后隔 1.5 秒才测下一轮：皮温几分钟才变 0.1℃，测太密只是白耗电
 - 失败退避（5 秒 → 20 秒），不会在测不出来时疯狂重试
 - 历史窗口只留 2 分钟，避免「刚戴上偏凉」的旧值污染波动范围
+- 表盘组件只读快照，从不自己唤传感器；通知表盘更新带 60 秒节流
 - 纯黑背景 + 单一读数，AMOLED 大部分像素不发光
 
 ---
@@ -180,8 +221,13 @@ app/src/main/java/com/weartemp/
 │   ├── TempModel.kt                数据结构 + 状态机 + 文案
 │   ├── SamsungSkinTempSource.kt    SDK 接入（连接、能力、解析、错误）
 │   └── SkinTempSourceFactory.kt    工厂 + SDK 缺失占位（不造假数据）
+├── data/
+│   └── TempStore.kt                最近一次读数快照（表盘读这个）
+├── complication/
+│   ├── TempComplicationService.kt  表盘数据源（timeline + 过期判定）
+│   └── ComplicationUpdater.kt      测到新值后通知表盘（60 秒节流）
 └── ui/
-    ├── TempScreen.kt               单屏布局，圆形安全区内缩
+    ├── TempScreen.kt               单屏布局 + 长按菜单 + 表盘引导
     └── theme/Theme.kt              配色与字阶
 ```
 
@@ -222,4 +268,5 @@ strings classes.dex | grep HealthTrackingService
 - 皮温读数依赖贴腕状态，戴松了会偏低，摘下来会掉到室温
 - 单轮 on-demand 测量要 20–40 秒，急着看数只能等；`STATUS` 失败时这一轮直接作废
 - 三星把皮温定位成睡眠场景的功能，白天能不能稳定出数取决于固件策略，App 侧改不了
+- 表盘上的数字是「最后一次测量的结果」，不是实时值；App 不在前台时不会自动更新
 - 三星改一次 Health Platform 的授权策略，这条路就可能失效（依赖开发者模式，不是公开 API 承诺）

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0b0b12;font-family:"Roboto","Noto Sans CJK SC","PingFang SC",sans-serif;
-     display:flex;gap:36px;padding:36px;flex-wrap:wrap}
+     display:flex;gap:34px;padding:34px;flex-wrap:wrap;align-items:flex-start}
 .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
 .watch{width:480px;height:480px;border-radius:50%;background:#000;position:relative;overflow:hidden;
         box-shadow:0 0 0 8px #16161f, 0 0 0 10px #2a2a36, 0 14px 40px rgba(0,0,0,.8)}
@@ -23,71 +23,76 @@ body{background:#0b0b12;font-family:"Roboto","Noto Sans CJK SC","PingFang SC",sa
 
 .btn{margin-top:20px;width:212px;height:78px;border-radius:39px;background:#1C1C2A;
       display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:500}
-.btn.dim{background:rgba(28,28,42,.45);color:#9EA9B5}
+.menubtn{width:100%;height:90px;border-radius:45px;background:#1C1C2A;
+      display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:500;
+      margin-bottom:16px}
 
-.err-t{color:#FF5252;font-weight:500;line-height:1.4;max-width:100%;margin-bottom:14px}
-.err-h{font-size:21px;color:#9EA9B5;line-height:1.32;max-width:100%}
-.dashwrap{letter-spacing:-2px}
-.diag{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
-      padding:41px 41px;text-align:left}
-.diag .l{font-size:18px;color:#8b93a1;line-height:1.45;font-family:"Roboto Mono",monospace}
-.diag .l.hi{color:#e8ecf1}
-.dash{font-size:90px;font-weight:200;color:#8b93a1;line-height:1.05;letter-spacing:0}
-</style></head><body>
+.gt{font-size:31px;color:#fff;font-weight:500;margin-bottom:16px;text-align:left;width:100%}
+.gs{font-size:20px;line-height:1.3;color:#fff;text-align:left;width:100%;margin-bottom:4px}
+.gh{font-size:18px;line-height:1.33;color:#9EA9B5;text-align:left;width:100%;margin-top:12px}
+
+/* ── 模拟表盘 ── */
+.wf{background:radial-gradient(circle at 50% 42%,#131a24 0%,#000 70%)}
+.wf-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.wf-time{font-size:90px;font-weight:300;color:#e8eef6;letter-spacing:1px;margin-top:118px;line-height:1}
+.wf-date{font-size:20px;color:#7d8796;margin-top:10px;letter-spacing:.6px}
+.wf-com{margin-top:69px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wf-t{font-size:20px;color:#9aa5b4;letter-spacing:.4px}
+.wf-v{font-size:39px;color:#fff;font-weight:400;line-height:1.1}
+.wf-v.dim{color:#5d6673}
+.wf-icon{display:block;flex:none;margin-bottom:4px}
+</style></head>
+<body>
 <div class="stage"><div class="watch"><div class="screen">
   <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#00C853"></span></div>
   
 <div class="reading"><span class="num">33.4</span><span class="unit" style="color:#00C853">℃</span></div>
 <div class="cap">33–34℃ · 刚刚</div>
-<div style="height:27px"></div>
 <div class="btn" style="color:#00C853">暂停</div>
 
-</div></div><div class="tag">正常</div></div>
+</div></div><div class="tag">App · 主界面</div></div>
 <div class="stage"><div class="watch"><div class="screen">
-  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#00C853"></span></div>
   
-<div class="reading"><span class="num">35.8</span><span class="unit" style="color:#FFA726">℃</span></div>
-<div class="cap">35–36℃ · 2 秒前</div>
-<div style="height:27px"></div>
-<div class="btn" style="color:#FFA726">暂停</div>
+<div class="menubtn" style="color:#fff">加到表盘</div>
+<div class="menubtn" style="color:#9EA9B5">运行诊断</div>
 
-</div></div><div class="tag">偏高</div></div>
+</div></div><div class="tag">App · 长按标题</div></div>
 <div class="stage"><div class="watch"><div class="screen">
-  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#00C853"></span></div>
   
-<div class="reading"><span class="dash dashwrap">--.-</span><span class="unit" style="color:#6B7280">℃</span></div>
-<div class="cap">测量中 12s</div>
-<div style="font-size:18px;color:#6b7280;margin-top:4px">第 1 次测量中</div>
-<div class="btn" style="color:#FFA726">暂停</div>
+<div class="gt">加到表盘</div>
+<div class="gs">1　长按表盘，点「编辑」</div>
+<div class="gs">2　点一个空位，选「复杂功能」</div>
+<div class="gs">3　在列表里找「皮温」</div>
+<div class="gh">数字来自最近一次测量，超过 30 分钟未更新会显示 --°，点表盘可重测。</div>
+<div class="btn" style="width:196px;color:#4FC3F7">知道了</div>
 
-</div></div><div class="tag">测量中</div></div>
-<div class="stage"><div class="watch"><div class="screen">
-  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
-  
-<div class="reading"><span class="dash dashwrap">--.-</span><span class="unit" style="color:#6B7280">℃</span></div>
-<div class="cap">测量中 44s</div>
-<div style="font-size:18px;color:#6b7280;margin-top:4px">第 2 次未出数（超时）</div>
-<div class="btn" style="color:#FFA726">暂停</div>
-
-</div></div><div class="tag">本轮失败 · 自动重试</div></div>
-<div class="stage"><div class="watch"><div class="screen">
-  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FF5252"></span></div>
-  
-<div style="height:16px"></div>
-<div class="err-t" style="font-size:31px">需要开发者模式</div>
-<div class="err-h">点「打开设置」<br>应用名连点 10 次<br>打开 Developer mode 后重试</div>
-<div style="display:flex;gap:16px;margin-top:16px">
-  <div class="btn" style="width:175px;color:#4FC3F7">打开设置</div>
-  <div class="btn" style="width:175px;color:#4FC3F7">重试</div>
-</div>
-
-</div></div><div class="tag">未开开发者模式</div></div><div class="stage"><div class="watch"><div class="screen" style="padding:0">
-<div class="diag">
-  <div class="l hi">ONDEMAND · 3 轮 / 成功 0</div>
-  <div class="l">连败 3</div>
-  <div class="l">STATUS 0</div>
-  <div class="l">RAW 0.000</div>
-  <div class="l">支持 SKIN_TEMPERATURE_ON_DEMAND</div>
-  <div class="l">第 3 次未出数（超时）</div>
-</div>
-</div></div><div class="tag">长按标题 · 诊断页</div></div></body></html>
+</div></div><div class="tag">App · 加到表盘</div></div>
+<div class="stage"><div class="watch wf"><div class="wf-in">
+  <div class="wf-time">10:09</div>
+  <div class="wf-date">11月3日 周一</div>
+  <div class="wf-com">
+    <img class="wf-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAES0lEQVR4nO2dzWtUVxiHn4zjMFg/Qi3YqFRcCC6km8SFQv+F4qYLpbS0WGjdue6yOxfiQlDcFtTSQhBx4douFHQvFIRGAmIbW7TaJIyJi/cc7nV00Mlk5veezPtAuEmYe8+Z97nn495zz7kTq6urBDoa6gyMOyFATAgQEwLElC6gQeHfocTMN4B22q6kn/r/imKisG5oDnpmD9AE/qz9rwl0RpmpQSjpjMnBbwO/AP8Cc8AD4BlwE5jCgt/UZLF/SikB+az+FLgFbO/xuSXgC+A6hZSEEgTkhnYLMA9sfcfnO8BBrFrKbYRbSqiCWlhQL/Hu4IOd+VfSPq0h5mtdKKEE5KrkKbDtPffpADuAF7zZcLvCewloYMGcAj7oY78mcLh2DLe4zlyNLcBEn/v0I0xGKQLWUoW4rXbqlCJgwxICxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCQJawOY17LeJAibpeRbQTD/L2ITsfvk77dvA8cRtrwLy1NRl4DTwB/3PEbsB/JSO4XbKqsdpqi0saEexJQn2Dni8BeB74Lfasd3grQS0sQCdBX5n8OAD7AR+Ba6mY7dw9L09lYA2sAhcAz4fUhr3gBmqKk4+k9LLmTCK4ANMA3epSoIcDwJaWPDPMNzgZ6aB2ZSmXIK6Cmpi1cA0cIf+ezqDcAJb1EPaMKsF5C8/D+wecdrPgcn0u2xdIWUVlIN/itEHH2wtiXNY8NuC9AFtCcgCHrI+3c218Bxbg0i2upaqBORbDNPogg9WCr5EeKWsFADwgyj9OifTVhILdTf0M3H6AIfSdqyqoNzt2yNKv84ktgpjB0E8FALyGm5bEfY+amwCDqgSV1ZBu8Tp19mVtmNRAoIaSgELOLgbmVhI25HnRyWgga397GFwZAUbcZOgELBCddHzSJB+N8+AJ1Q3BkeKug24I04f4H7aSgbuVQLyRc8lUfp1fk5bSXukvBmXb4D9BXwkysMS1UUYjFkVlNM+L8zDLNXw5NiVAKhKwT9UgyOjYhm7APsP4XsG1I1w5itBmj9iXWHp8vbqEgDVwMxl4PiI0rwNHMHBg1oeBED1WMpdbJBmmMwB+6mqP+nVuJcqKDeEM9jDU8NiDthH9WII+a0QLwJWqIYFZ7AHtNab21RnvpuX+3gRABaQXBKOAd9itwkGZRFrcI/w+tv3XOClDegmtwkAF7HGude7w3rxP/Y+se+wFwDJG9y34VUAvPmoyDfA19gY7iQ2klXnJVZi7mM9qgu1/V0GH3wLyLztSeYPgU+Aj9PfC9iL2x537Zsfd3dT5XRTgoBMnrLUofcTDPkzuVF3G/hMSQLqNLq24KxxfV9KFbBh8NQNHUtCgJgQICYEiAkBYkKAmBAgJgSICQFiXgFiD/B7IhzaYwAAAABJRU5ErkJggg==" style="width:45px;height:45px;opacity:0.92"/>
+    <div class="wf-t">皮温</div>
+    <div class="wf-v">33.4°</div>
+  </div>
+</div></div><div class="tag">表盘 · 刚测完</div></div>
+<div class="stage"><div class="watch wf"><div class="wf-in">
+  <div class="wf-time">10:09</div>
+  <div class="wf-date">11月3日 周一</div>
+  <div class="wf-com">
+    <img class="wf-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAES0lEQVR4nO2dzWtUVxiHn4zjMFg/Qi3YqFRcCC6km8SFQv+F4qYLpbS0WGjdue6yOxfiQlDcFtTSQhBx4douFHQvFIRGAmIbW7TaJIyJi/cc7nV00Mlk5veezPtAuEmYe8+Z97nn495zz7kTq6urBDoa6gyMOyFATAgQEwLElC6gQeHfocTMN4B22q6kn/r/imKisG5oDnpmD9AE/qz9rwl0RpmpQSjpjMnBbwO/AP8Cc8AD4BlwE5jCgt/UZLF/SikB+az+FLgFbO/xuSXgC+A6hZSEEgTkhnYLMA9sfcfnO8BBrFrKbYRbSqiCWlhQL/Hu4IOd+VfSPq0h5mtdKKEE5KrkKbDtPffpADuAF7zZcLvCewloYMGcAj7oY78mcLh2DLe4zlyNLcBEn/v0I0xGKQLWUoW4rXbqlCJgwxICxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCQJawOY17LeJAibpeRbQTD/L2ITsfvk77dvA8cRtrwLy1NRl4DTwB/3PEbsB/JSO4XbKqsdpqi0saEexJQn2Dni8BeB74Lfasd3grQS0sQCdBX5n8OAD7AR+Ba6mY7dw9L09lYA2sAhcAz4fUhr3gBmqKk4+k9LLmTCK4ANMA3epSoIcDwJaWPDPMNzgZ6aB2ZSmXIK6Cmpi1cA0cIf+ezqDcAJb1EPaMKsF5C8/D+wecdrPgcn0u2xdIWUVlIN/itEHH2wtiXNY8NuC9AFtCcgCHrI+3c218Bxbg0i2upaqBORbDNPogg9WCr5EeKWsFADwgyj9OifTVhILdTf0M3H6AIfSdqyqoNzt2yNKv84ktgpjB0E8FALyGm5bEfY+amwCDqgSV1ZBu8Tp19mVtmNRAoIaSgELOLgbmVhI25HnRyWgga397GFwZAUbcZOgELBCddHzSJB+N8+AJ1Q3BkeKug24I04f4H7aSgbuVQLyRc8lUfp1fk5bSXukvBmXb4D9BXwkysMS1UUYjFkVlNM+L8zDLNXw5NiVAKhKwT9UgyOjYhm7APsP4XsG1I1w5itBmj9iXWHp8vbqEgDVwMxl4PiI0rwNHMHBg1oeBED1WMpdbJBmmMwB+6mqP+nVuJcqKDeEM9jDU8NiDthH9WII+a0QLwJWqIYFZ7AHtNab21RnvpuX+3gRABaQXBKOAd9itwkGZRFrcI/w+tv3XOClDegmtwkAF7HGude7w3rxP/Y+se+wFwDJG9y34VUAvPmoyDfA19gY7iQ2klXnJVZi7mM9qgu1/V0GH3wLyLztSeYPgU+Aj9PfC9iL2x537Zsfd3dT5XRTgoBMnrLUofcTDPkzuVF3G/hMSQLqNLq24KxxfV9KFbBh8NQNHUtCgJgQICYEiAkBYkKAmBAgJgSICQFiXgFiD/B7IhzaYwAAAABJRU5ErkJggg==" style="width:45px;height:45px;opacity:0.92"/>
+    <div class="wf-t">12 分钟前</div>
+    <div class="wf-v">33.4°</div>
+  </div>
+</div></div><div class="tag">表盘 · 有点旧</div></div>
+<div class="stage"><div class="watch wf"><div class="wf-in">
+  <div class="wf-time">10:09</div>
+  <div class="wf-date">11月3日 周一</div>
+  <div class="wf-com">
+    <img class="wf-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAES0lEQVR4nO2dzWtUVxiHn4zjMFg/Qi3YqFRcCC6km8SFQv+F4qYLpbS0WGjdue6yOxfiQlDcFtTSQhBx4douFHQvFIRGAmIbW7TaJIyJi/cc7nV00Mlk5veezPtAuEmYe8+Z97nn495zz7kTq6urBDoa6gyMOyFATAgQEwLElC6gQeHfocTMN4B22q6kn/r/imKisG5oDnpmD9AE/qz9rwl0RpmpQSjpjMnBbwO/AP8Cc8AD4BlwE5jCgt/UZLF/SikB+az+FLgFbO/xuSXgC+A6hZSEEgTkhnYLMA9sfcfnO8BBrFrKbYRbSqiCWlhQL/Hu4IOd+VfSPq0h5mtdKKEE5KrkKbDtPffpADuAF7zZcLvCewloYMGcAj7oY78mcLh2DLe4zlyNLcBEn/v0I0xGKQLWUoW4rXbqlCJgwxICxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCBATAsSEADEhQEwIEBMCxIQAMSFATAgQEwLEhAAxIUBMCQJawOY17LeJAibpeRbQTD/L2ITsfvk77dvA8cRtrwLy1NRl4DTwB/3PEbsB/JSO4XbKqsdpqi0saEexJQn2Dni8BeB74Lfasd3grQS0sQCdBX5n8OAD7AR+Ba6mY7dw9L09lYA2sAhcAz4fUhr3gBmqKk4+k9LLmTCK4ANMA3epSoIcDwJaWPDPMNzgZ6aB2ZSmXIK6Cmpi1cA0cIf+ezqDcAJb1EPaMKsF5C8/D+wecdrPgcn0u2xdIWUVlIN/itEHH2wtiXNY8NuC9AFtCcgCHrI+3c218Bxbg0i2upaqBORbDNPogg9WCr5EeKWsFADwgyj9OifTVhILdTf0M3H6AIfSdqyqoNzt2yNKv84ktgpjB0E8FALyGm5bEfY+amwCDqgSV1ZBu8Tp19mVtmNRAoIaSgELOLgbmVhI25HnRyWgga397GFwZAUbcZOgELBCddHzSJB+N8+AJ1Q3BkeKug24I04f4H7aSgbuVQLyRc8lUfp1fk5bSXukvBmXb4D9BXwkysMS1UUYjFkVlNM+L8zDLNXw5NiVAKhKwT9UgyOjYhm7APsP4XsG1I1w5itBmj9iXWHp8vbqEgDVwMxl4PiI0rwNHMHBg1oeBED1WMpdbJBmmMwB+6mqP+nVuJcqKDeEM9jDU8NiDthH9WII+a0QLwJWqIYFZ7AHtNab21RnvpuX+3gRABaQXBKOAd9itwkGZRFrcI/w+tv3XOClDegmtwkAF7HGude7w3rxP/Y+se+wFwDJG9y34VUAvPmoyDfA19gY7iQ2klXnJVZi7mM9qgu1/V0GH3wLyLztSeYPgU+Aj9PfC9iL2x537Zsfd3dT5XRTgoBMnrLUofcTDPkzuVF3G/hMSQLqNLq24KxxfV9KFbBh8NQNHUtCgJgQICYEiAkBYkKAmBAgJgSICQFiXgFiD/B7IhzaYwAAAABJRU5ErkJggg==" style="width:45px;height:45px;opacity:0.42"/>
+    <div class="wf-t">打开 App</div>
+    <div class="wf-v dim">--°</div>
+  </div>
+</div></div><div class="tag">表盘 · 已过期</div></div></body></html>

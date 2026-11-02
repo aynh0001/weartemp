@@ -10,6 +10,8 @@ import com.samsung.android.service.health.tracking.HealthTrackingService
 import com.samsung.android.service.health.tracking.data.DataPoint
 import com.samsung.android.service.health.tracking.data.HealthTrackerType
 import com.samsung.android.service.health.tracking.data.ValueKey
+import com.weartemp.complication.ComplicationUpdater
+import com.weartemp.data.TempStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -356,6 +358,9 @@ class SamsungSkinTempSource(context: Context) : SkinTempSource {
             failStreak = 0
             okCount++
             _samples.value = (_samples.value + Sample(temp, System.currentTimeMillis())).takeLast(600)
+            // 表盘读的是这份快照：complication 在独立进程里醒来时，这里可能早就没跑了
+            TempStore.save(appContext, temp)
+            ComplicationUpdater.requestUpdate(appContext)
             publishDiag("正常")
         } else {
             failStreak++
