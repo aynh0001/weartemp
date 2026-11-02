@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0b12;font-family:"Roboto","Noto Sans CJK SC","PingFang SC",sans-serif;
+     display:flex;gap:36px;padding:36px;flex-wrap:wrap}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.watch{width:480px;height:480px;border-radius:50%;background:#000;position:relative;overflow:hidden;
+        box-shadow:0 0 0 8px #16161f, 0 0 0 10px #2a2a36, 0 14px 40px rgba(0,0,0,.8)}
+.watch::after{content:"";position:absolute;inset:0;border-radius:50%;
+        box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+         justify-content:center;padding:0 53px;text-align:center}
+.tag{color:#8b93a1;font-size:15px;letter-spacing:.5px}
+
+.title{font-size:27px;color:#9EA9B5;font-weight:500}
+.rowtitle{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dot{width:12px;height:12px;border-radius:50%}
+
+.reading{display:flex;align-items:flex-end;justify-content:center;line-height:.92}
+.num{font-size:118px;font-weight:200;color:#fff;letter-spacing:-1px}
+.unit{font-size:41px;font-weight:200;margin-bottom:24px;margin-left:4px}
+
+.cap{font-size:23px;color:#9EA9B5;margin-top:4px}
+
+.btn{margin-top:20px;width:212px;height:78px;border-radius:39px;background:#1C1C2A;
+      display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:500}
+.btn.dim{background:rgba(28,28,42,.45);color:#9EA9B5}
+
+.err-t{color:#FF5252;font-weight:500;line-height:1.4;max-width:100%;margin-bottom:14px}
+.err-h{font-size:21px;color:#9EA9B5;line-height:1.32;max-width:100%}
+.dashwrap{letter-spacing:-2px}
+.diag{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+      padding:41px 41px;text-align:left}
+.diag .l{font-size:18px;color:#8b93a1;line-height:1.45;font-family:"Roboto Mono",monospace}
+.diag .l.hi{color:#e8ecf1}
+.dash{font-size:90px;font-weight:200;color:#8b93a1;line-height:1.05;letter-spacing:0}
+</style></head><body>
+<div class="stage"><div class="watch"><div class="screen">
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#00C853"></span></div>
+  
+<div class="reading"><span class="num">33.4</span><span class="unit" style="color:#00C853">℃</span></div>
+<div class="cap">33–34℃ · 刚刚</div>
+<div style="height:27px"></div>
+<div class="btn" style="color:#00C853">暂停</div>
+
+</div></div><div class="tag">正常</div></div>
+<div class="stage"><div class="watch"><div class="screen">
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
+  
+<div class="reading"><span class="num">35.8</span><span class="unit" style="color:#FFA726">℃</span></div>
+<div class="cap">35–36℃ · 2 秒前</div>
+<div style="height:27px"></div>
+<div class="btn" style="color:#FFA726">暂停</div>
+
+</div></div><div class="tag">偏高</div></div>
+<div class="stage"><div class="watch"><div class="screen">
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
+  
+<div class="reading"><span class="dash dashwrap">--.-</span><span class="unit" style="color:#6B7280">℃</span></div>
+<div class="cap">测量中 12s</div>
+<div style="font-size:18px;color:#6b7280;margin-top:4px">第 1 次测量中</div>
+<div class="btn" style="color:#FFA726">暂停</div>
+
+</div></div><div class="tag">测量中</div></div>
+<div class="stage"><div class="watch"><div class="screen">
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FFA726"></span></div>
+  
+<div class="reading"><span class="dash dashwrap">--.-</span><span class="unit" style="color:#6B7280">℃</span></div>
+<div class="cap">测量中 44s</div>
+<div style="font-size:18px;color:#6b7280;margin-top:4px">第 2 次未出数（超时）</div>
+<div class="btn" style="color:#FFA726">暂停</div>
+
+</div></div><div class="tag">本轮失败 · 自动重试</div></div>
+<div class="stage"><div class="watch"><div class="screen">
+  <div class="rowtitle"><span class="title">皮肤温度</span><span class="dot" style="background:#FF5252"></span></div>
+  
+<div style="height:16px"></div>
+<div class="err-t" style="font-size:31px">需要开发者模式</div>
+<div class="err-h">点「打开设置」<br>应用名连点 10 次<br>打开 Developer mode 后重试</div>
+<div style="display:flex;gap:16px;margin-top:16px">
+  <div class="btn" style="width:175px;color:#4FC3F7">打开设置</div>
+  <div class="btn" style="width:175px;color:#4FC3F7">重试</div>
+</div>
+
+</div></div><div class="tag">未开开发者模式</div></div><div class="stage"><div class="watch"><div class="screen" style="padding:0">
+<div class="diag">
+  <div class="l hi">ONDEMAND · 3 轮 / 成功 0</div>
+  <div class="l">连败 3</div>
+  <div class="l">STATUS 0</div>
+  <div class="l">RAW 0.000</div>
+  <div class="l">支持 SKIN_TEMPERATURE_ON_DEMAND</div>
+  <div class="l">第 3 次未出数（超时）</div>
+</div>
+</div></div><div class="tag">长按标题 · 诊断页</div></div></body></html>
