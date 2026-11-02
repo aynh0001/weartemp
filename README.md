@@ -23,6 +23,18 @@
 
 ---
 
+## 下载
+
+编译好的 release 包挂在 [Releases](https://github.com/aynh0001/weartemp/releases) 上：
+
+| 版本 | 文件 | MD5 |
+|---|---|---|
+| **1.1.0**（最新） | [WearTemp-1.1.0.apk](https://github.com/aynh0001/weartemp/releases/download/v1.1.0/WearTemp-1.1.0.apk) · 1.75 MB | `994dd7f82757013adc7d69f80a92180c` |
+
+永远指向最新版的短链接：<https://github.com/aynh0001/weartemp/releases/latest>
+
+覆盖安装即可，签名不变，不需要先卸载。
+
 ## 安装
 
 ```bash
