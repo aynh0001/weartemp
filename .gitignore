@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+
+# 三星只在官网（登录后）分发这个 aar，不进 Maven，也不适合随仓库转发。
+# 构建前自行下载 samsung-health-sensor-api-1.4.1.aar 放到 app/libs/ 下。
+app/libs/*.aar
+
+# 链接 72 小时过期的下载二维码
+下载二维码.png
