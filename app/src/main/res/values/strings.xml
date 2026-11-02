@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">皮温</string>
-    <string name="complication_label">皮肤温度</string>
+    <!-- 表盘「复杂功能」列表里显示的名字，要和 App 内引导页的措辞一致 -->
+    <string name="complication_label">皮温</string>
 </resources>
